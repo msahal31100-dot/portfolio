@@ -137,6 +137,10 @@ svg text.b{fill:var(--blue)}
 .card .hb:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:12px}
 .card .more{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.86rem;color:var(--blue);font-weight:500}
 .card .more i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--blue-line);border-radius:6px}
+.card .live{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--line);font-size:.86rem;font-weight:500}
+.card .live:hover{background:var(--blue-soft);text-decoration:none}
+.card .live i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--blue-line);border-radius:6px}
+.card.open .live{display:none}
 .card.open{grid-column:1/-1;border-color:var(--blue-line);cursor:default}
 .card.open .hb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .card.open .hb .plate{border-bottom:0;border-right:1px solid var(--line);height:100%;display:flex;align-items:center}
@@ -413,7 +417,7 @@ dialog.lb figcaption{padding:12px 60px 14px 18px;font-size:.9rem;color:var(--mut
     </div>
     <div class="facts">
       <div class="stat"><b data-count="5">5</b><span>peer-reviewed publications</span></div>
-      <div class="stat"><b data-count="19">19</b><span>engineering projects</span></div>
+      <div class="stat"><b data-count="20">20</b><span>engineering projects</span></div>
       <div class="stat"><b data-count="4">4</b><span>engineering chapters founded</span></div>
       <div class="stat"><b data-count="450" data-suffix="+">450+</b><span>research submissions screened</span></div>
     </div>
@@ -450,7 +454,7 @@ dialog.lb figcaption{padding:12px 60px 14px 18px;font-size:.9rem;color:var(--mut
 <section id="projects" class="sec alt">
   <div class="wrap">
     <button class="sec-head" aria-expanded="false" aria-controls="projects-body">
-      <span class="sec-t"><h2>Projects</h2><span class="sec-sum">19 projects across energy, thermal systems, aerospace, design, CAD and robotics</span></span>
+      <span class="sec-t"><h2>Projects</h2><span class="sec-sum">20 projects across energy, thermal systems, aerospace, design, CAD and robotics</span></span>
       <span class="chev" aria-hidden="true"></span>
     </button>
     <div class="sec-body" id="projects-body"><div class="sec-inner"><div class="sec-pad">
@@ -570,6 +574,16 @@ const box = (x,y,w,h,t,cls='soft',tc='k') => `<rect class="${cls}" x="${x}" y="$
 function rng(a){a=(a*2654435761)>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 const D = {
+airfoil: V(400,240,`
+  <defs><filter id="af" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <g filter="url(#af)"><path d="M150 -4L160 -6L180 -6L202 0L224 14L243 36L251 52L257 70L264 120L262 118L250 118L242 114L230 115L228 113L221 112L210 111L208 109L194 109L192 107L178 107L176 105L148 105L146 103L140 103L138 105L114 105L105 96L99 84L96 68L97 52L102 36L110 23L122 10L136 1Z" fill="rgba(32,196,181,.16)"/><path d="M147 60L164 60L180 65L194 73L206 86L214 100L214 110L210 110L208 108L194 108L192 106L182 106L178 107L176 105L148 105L146 103L140 103L138 105L113 104L111 98L111 90L118 76L130 66Z" fill="rgba(32,196,181,.3)"/><path d="M140 104L146 104L148 106L176 106L178 108L192 108L194 110L208 110L210 112L228 114L230 116L242 116L250 120L262 120L270 124L284 126L286 128L294 127L300 131L310 127L316 130L321 138L323 152L320 174L315 196L236 196L47 196L48 176L53 156L62 138L74 124L87 114L100 108L118 105L138 106Z" fill="rgba(201,184,255,.09)"/><path d="M140 104L146 104L148 106L166 106L164 126L159 136L150 146L140 151L128 152L116 149L108 142L102 132L102 120L105 112L110 108L118 106L138 106Z" fill="rgba(201,184,255,.3)"/></g>
+  <g opacity=".5"><path class="ln2" d="M-2.6 128.6L19.3 125.4L45.8 120.8L60 117.8L76.9 113.3L85.7 110.3L93 107.3L101.6 102.6L110.6 96.1L114.5 93.8L120.9 90.9L127 89L135.4 87.2L143.2 86.1L153.6 85.4L162.8 85.3L176.6 85.9L191.1 87.4L208.1 90.2L225.4 93.7L242.5 97.9L259 102.4L310.9 118.5L329.3 122.9L346.4 126L364.8 128.7L409.6 134.1"/><path class="ln2" d="M-9.9 155.1L26.8 150.3L54.2 146L75.7 141.9L107.9 134.6L117.2 132.9L126.9 131.8L138.1 131.5L157.8 132.2L185.3 133.9L223.6 137L257.8 140.3L298.5 145L360.2 153.9L407.6 159.2"/><path class="ln2" d="M-4.9 103.8L27 98.9L44.5 95.6L59.6 92.2L79 87L112.5 76L125.5 72.7L134.9 71L146.8 69.7L157.1 69.1L167.8 69L178.9 69.3L192.5 70.3L206.5 71.9L223 74.4L253.5 80.3L310.8 93.7L334.6 98.6L370.1 104.3L408.2 109"/><path class="ln2" d="M-11.6 181.2L27.9 176.7L110.7 166.1L135.4 164.2L163.4 163.8L203.1 165.3L254.8 168.9L286.3 171.9L365.1 180.6L410.3 185"/><path class="ln2" d="M-2.6 78.9L20.9 75.4L51 70.1L101.4 59L122 55L134.1 53.4L146.2 52.2L160.8 51.5L173.1 51.4L185.7 51.8L201.1 52.9L216.7 54.4L232.4 56.4L261.6 61.1L314.4 70.9L343 75.8L372.5 80.1L409.4 84.5"/><path class="ln2" d="M-11.1 55.9L30.3 50.2L96.9 39.2L119.3 36L134 34.5L148.3 33.5L162.5 32.9L176.6 32.9L193.8 33.4L208.2 34.3L240.4 37.4L270.7 41.4L351.4 53.3L407.2 60"/><path class="ln2" d="M-6.9 206.8L80.2 198.3L112.2 195.6L142.4 194.1L173.8 193.9L214.8 195L259.9 197.7L296.2 200.6L409.1 210.5"/><path class="ln2" d="M-4.5 31.3L31.2 27L83.5 20L114.6 16.4L131.9 14.9L148.5 14L164.8 13.5L180.9 13.5L213.1 14.7L249.5 17.7L280.9 21.2L364.4 31.4L411.1 36.3"/><path class="ln2" d="M-8.5 8.4L74.9 -0.6L110.9 -4L145.9 -6.1L164.4 -6.5L182.5 -6.5L218.7 -5.4L255.9 -2.8L411.3 12.6"/></g>
+  <path class="bgfill" d="M308.6 131.8L292.7 125.1L277.2 119.2L262.9 114.2L246.8 109.1L229.4 104.1L214.3 100.4L199 97.2L186.9 95.2L175.1 93.8L169.3 93.3L161.1 93L150.8 93L146 93.3L139.3 94L135.3 94.5L129.8 95.6L125.1 96.8L121.2 98.2L118.2 99.7L116.1 101.3L115.6 101.8L114.8 102.9L114.6 103.5L114.5 104.5L114.7 105.6L115 106.1L115.9 107.1L117.8 108.5L120.6 109.8L124.2 110.9L128.5 112L133.6 112.9L139.3 113.8L152.4 115.3L187 118.5L246.6 124.5L277.5 127.9L308.6 131.8Z"/><path class="soft" d="M308.6 131.8L292.7 125.1L277.2 119.2L262.9 114.2L246.8 109.1L229.4 104.1L214.3 100.4L199 97.2L186.9 95.2L175.1 93.8L169.3 93.3L161.1 93L150.8 93L146 93.3L139.3 94L135.3 94.5L129.8 95.6L125.1 96.8L121.2 98.2L118.2 99.7L116.1 101.3L115.6 101.8L114.8 102.9L114.6 103.5L114.5 104.5L114.7 105.6L115 106.1L115.9 107.1L117.8 108.5L120.6 109.8L124.2 110.9L128.5 112L133.6 112.9L139.3 113.8L152.4 115.3L187 118.5L246.6 124.5L277.5 127.9L308.6 131.8Z"/>
+  ${arrow(163,104,163,34)}<text x="171" y="42" class="b" style="paint-order:stroke;stroke:#111A2A;stroke-width:3px;stroke-linejoin:round">lift</text>
+  <text x="226" y="66" class="b" style="paint-order:stroke;stroke:#111A2A;stroke-width:3px;stroke-linejoin:round">low pressure pulls</text><text x="96" y="178" class="a" style="paint-order:stroke;stroke:#111A2A;stroke-width:3px;stroke-linejoin:round">high pressure pushes</text>
+  <text x="20" y="230">NACA 4412 at 8° · airflow from the neural network</text>
+`,'Airflow and pressure around an airfoil tilted into the wind'),
+
 soiling: V(400,240,`
   <circle class="warm" cx="52" cy="46" r="16"/>
   ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<line class="dim" x1="${52+22*Math.cos(a)}" y1="${46+22*Math.sin(a)}" x2="${52+29*Math.cos(a)}" y2="${46+29*Math.sin(a)}"/>`}).join('')}
@@ -906,6 +920,16 @@ const projects = [
  res:['A repeatable test method for quantifying soiling losses','Data used to inform panel cleaning and maintenance decisions'],
  tools:['SolidWorks','Fabrication','Instrumentation','Data acquisition','CFD'],
  note:'Results are under NDA, so this page covers the method only. I\'m happy to discuss the approach in detail.'},
+{id:'airfoil',cat:['aero','thermal'],title:'NACA airfoil lab',ctx:'Personal project, 2026',status:'Try it live',
+ blurb:'A web tool that shows lift, drag, pressure and airflow for nearly 1,900 airfoils, calculated by neural networks in your browser.',
+ fig:'<b>1.7%</b> average drag error against XFoil on <b>51</b> unseen airfoils',
+ summary:'Type a NACA number and see how its lift, drag, pressure and airflow change as you move the sliders. The page is laid out like XFLR5, and there is nothing to install because both neural networks run in the browser.',
+ links:[{h:'airfoil-lab/',t:'Open the airfoil lab',live:1}],
+ gallery:[{s:'airfoil-lab',c:'Three airfoils compared. The dashed one is past the wind-tunnel data, so the page marks it as calculated only.'}],
+ did:['Trained a physics-informed neural network on the equations of ideal flow alone, with no simulation data','Ran XFoil on 341 airfoils at 8 Reynolds numbers each, 2,728 runs in all, to teach a second network friction, transition and stall','Checked the networks against exact solutions, airfoils kept out of training, and published NACA and NASA wind-tunnel data','Built the page around them: comparison of up to six airfoils, a search for the one with the least drag, and exports to XFLR5 and SolidWorks'],
+ res:['On airfoils it never saw, lift coefficient is 0.008 off XFoil on average and drag 1.7%','A 61-angle polar takes about 1 ms, against about 2.4 s in XFoil','Stall angle within about 1° of the wind tunnel on average, because it is read from measurements instead of the computed peak'],
+ note:'Past NACA 4424 there is no wind-tunnel data here to check against, so the page marks those numbers as calculated, not measured. Near stall the numbers are rough, as they are in XFoil.',
+ tools:['Python','PyTorch','XFoil','Physics-informed neural networks','Aerodynamics','JavaScript']},
 {id:'lbm',figs:[{k:'fins',c:'Companion macro-scale study: five fin geometries derived from the thesis pore statistics, cross-validated between Ansys Fluent and OpenFOAM.'}],cat:['thermal','energy'],title:'Pore-scale LBM thermal energy storage',ctx:'MSc research, University of Pretoria',status:'Starting 2027',
  blurb:'Lattice Boltzmann simulation of phase-change material melting inside bio-inspired porous structures.',
  fig:'Uses the <b>thesis pore geometry</b> as simulation input',
@@ -1104,7 +1128,7 @@ const lead=[
 ];
 
 /* ---------- Render ---------- */
-const TONE={"soiling": "sage", "microgrid": "sage", "backpack": "sage", "footwear": "sage", "saf": "sage", "ozu": "sage", "aviation": "purple", "lbm": "purple", "marble": "purple"};
+const TONE={"airfoil": "purple", "soiling": "sage", "microgrid": "sage", "backpack": "sage", "footwear": "sage", "saf": "sage", "ozu": "sage", "aviation": "purple", "lbm": "purple", "marble": "purple"};
 const TONEL={"sage": "Energy & sustainability", "purple": "Research & AI", "teal": "Engineering design"};
 const grid=document.getElementById('grid');
 grid.innerHTML=projects.map(p=>`
@@ -1120,10 +1144,11 @@ grid.innerHTML=projects.map(p=>`
         <div class="more"><span class="lbl">Show details</span><i aria-hidden="true">+</i></div>
       </div>
     </button>
+    ${(p.links||[]).filter(l=>l.live).map(l=>`<a class="live" href="${l.h}" target="_blank" rel="noopener">${l.t}<i aria-hidden="true">↗</i></a>`).join('')}
     <div class="detail" id="d-${p.id}" hidden></div>
   </article>`).join('');
 
-/* Links can carry an expiry date (e.g. Autodesk Viewer shares last 30 days) and hide themselves after it */
+/* Links can carry an expiry date (e.g. Autodesk Viewer shares last 30 days) and hide themselves after it. With live:1 a link also shows on the closed card */
 const liveLinks=p=>(p.links||[]).filter(l=>!l.exp||Date.now()<new Date(l.exp+'T23:59:59').getTime());
 function galleryHTML(p){
   const g=p.gallery||[];if(!g.length)return '';
@@ -1238,7 +1263,8 @@ function setSec(sec,open){
   sec.classList.toggle('open',open);
   const h=sec.querySelector('.sec-head'),b=sec.querySelector('.sec-body');
   h.setAttribute('aria-expanded',open);b.inert=!open;
-  if(open)setTimeout(()=>drawIn(sec),120);
+  /* Show it at once: on a phone an open section can be too tall for 15% of it to ever be on screen, which the observer below waits for */
+  if(open){sec.classList.add('in');setTimeout(()=>drawIn(sec),120)}
 }
 document.querySelectorAll('.sec').forEach(sec=>{
   setSec(sec,false);
